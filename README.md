@@ -12,6 +12,7 @@ How agents talk to me: a question I can answer from the message alone, a finish 
 ```bash
 git clone git@github.com:shayke-cohen/decision-brief.git ~/decision-brief
 ~/decision-brief/setup.sh
+~/decision-brief/backup.sh install   # optional: back up changes every day
 ```
 
 It links the folders, so an edit here is live at once. Then add these lines to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`:
@@ -28,8 +29,8 @@ It links the folders, so an edit here is live at once. Then add these lines to `
 - **Test the mod:** `claude plugin test one-press` and `claude plugin validate one-press`.
 - **Test the skill** on sample situations in both Claude and Codex before you push.
 - **Open sessions** load a changed mod with `/reload-plugins`. The mod tells a running session to load a changed skill.
-- **Back it up:** commit and push. Nothing does this by itself.
+- **Backup:** `backup.sh` scans for keys, commits and pushes. With `backup.sh install` it runs every day at 22:00, and it shows a notification when it can't. Commit yourself when a change deserves its own message.
 
 ## Remove it
 
-`claude plugin uninstall one-press@local-mods`, then delete the links `~/.agents/skills/decision-brief`, `~/.claude/skills/decision-brief` and `~/.claude/local-mods`.
+`~/decision-brief/backup.sh uninstall`, `claude plugin uninstall one-press@local-mods`, then delete the links `~/.agents/skills/decision-brief`, `~/.claude/skills/decision-brief` and `~/.claude/local-mods`.
