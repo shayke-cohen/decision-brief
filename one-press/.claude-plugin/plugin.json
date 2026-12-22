@@ -1,0 +1,6 @@
+{
+  "name": "one-press",
+  "version": "0.2.0",
+  "description": "Turns the choices at the end of a message into buttons, and keeps the progress line in view.",
+  "types": "./types/index.d.ts"
+}

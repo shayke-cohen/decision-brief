@@ -1,0 +1,36 @@
+<div id="result-RENAME">
+<style>
+#result-RENAME .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+#result-RENAME .side{width:56px;color:var(--muted-foreground)}
+#result-RENAME .box{background:var(--muted);color:var(--foreground);border-radius:8px;padding:4px 10px}
+#result-RENAME .changed{background:var(--accent);color:var(--accent-foreground);font-weight:600}
+</style>
+<div class="flow"><span class="side">Before</span><span class="box">Pay</span><span aria-hidden="true">→</span><span class="box">Email fails, customer sees error</span></div>
+<div class="flow"><span class="side">After</span><span class="box">Pay</span><span aria-hidden="true">→</span><span class="box changed">Order saved, confirmation shown</span></div>
+<hr>
+<label class="form-check"><input class="form-check-input" type="checkbox" value="1" checked><span class="form-check-label">1. Alert on lost receipts (ready)</span></label>
+<label class="form-check"><input class="form-check-input" type="checkbox" value="2"><span class="form-check-label">2. Same fix for refunds</span></label>
+<div class="viz-row">
+<button type="button" class="btn btn-primary" data-steps>Do selected</button>
+<button type="button" class="btn" data-say="simpler">Explain simpler</button>
+<button type="button" class="btn" data-say="break it">Try to break it</button>
+</div>
+<p role="status" hidden></p>
+<script>
+(function(){
+  var root=document.getElementById('result-RENAME'),note=root.querySelector('[role=status]');
+  function tell(text){note.textContent=text;note.hidden=false}
+  async function say(text){
+    note.hidden=true;
+    try{await window.openai.sendFollowUpMessage({prompt:text,title:'Send "'+text+'"?'})}
+    catch(e){tell('Not sent. Type this instead: '+text)}
+  }
+  root.querySelectorAll('[data-say]').forEach(function(b){b.addEventListener('click',function(){say(b.dataset.say)})});
+  var go=root.querySelector('[data-steps]');
+  if(go)go.addEventListener('click',function(){
+    var picked=Array.from(root.querySelectorAll('.form-check-input:checked'),function(c){return c.value});
+    if(picked.length)say(picked.join(' '));else tell('Pick a step first.');
+  });
+})();
+</script>
+</div>

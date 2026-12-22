@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision brief</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1f27;--soft:#5a6472;--line:#d4d9e0;--fill:#e6e9ee;--hi:#1f5fd6;--hibg:#e3ecfd;--bad:#b3392b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8ebf0;--soft:#a3adba;--line:#3a424e;--fill:#2c333d;--hi:#7fabff;--hibg:#22355a;--bad:#ff9384}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+h2{font-size:18px;margin:0}
+.why{max-width:70ch;color:var(--soft);margin:0 0 24px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.option{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.option.pick{border:2px solid var(--hi)}
+.tag{font-size:13px;font-weight:400;color:var(--hi);background:var(--hibg);border-radius:6px;padding:2px 8px;margin-left:6px}
+.pic{margin:12px 0}
+dl{margin:0;font-size:15px}
+dt{color:var(--soft);font-size:13px;margin-top:8px}
+dd{margin:0}
+.rec{margin-top:16px;padding:16px;border-radius:12px;background:var(--hibg)}
+.rec p{margin:4px 0;max-width:80ch}
+.ask{margin-top:16px;font-weight:600}
+/* small screen */
+.screen{border:1px solid var(--line);border-radius:8px;min-height:190px;overflow:hidden;font-size:12px;background:var(--bg);display:flex;flex-direction:column}
+.screen .bar{background:var(--fill);padding:4px 8px}
+.screen .body{flex:1;display:flex;min-height:0}
+.screen .side,.screen .page{padding:8px}
+.screen .page{flex:1}
+.changed{background:var(--hibg);outline:2px solid var(--hi);outline-offset:-2px}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.box{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg)}
+.box.changed{background:var(--hibg)}
+/* time lanes: --s start and --w width, in % of the shared time scale */
+.lanes{font-size:12px}
+.lane{margin:8px 0}
+.track{height:16px;background:var(--fill);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;margin-left:calc(var(--s)*1%);width:calc(var(--w)*1%);background:var(--hi);transform-origin:left;animation:grow calc(var(--w)*30ms) linear calc(var(--s)*30ms) both}
+.track i.wait{background:var(--bad)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.track i{animation:none}.replay{display:none}}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px;margin-bottom:12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+</style>
+<main>
+  <!-- Keep this skeleton: h1 question, .why, .options with one .option card per choice (picture, then the three dl rows), .rec, .ask. Put a "Today" .option first when there is something to compare with. -->
+  <h1>How should people move between settings?</h1>
+  <p class="why">The settings page is one long scroll, so customers miss options. This choice sets the layout every new setting will follow.</p>
+  <button class="replay" onclick="document.querySelectorAll('.track i').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''})">Replay</button>
+  <div class="options">
+    <section class="option pick">
+      <h2>1. Side menu <span class="tag">Recommended</span></h2>
+      <div class="pic"><div class="screen"><div class="bar">Settings</div><div class="body"><div class="side changed">Profile<br>Billing<br>Team</div><div class="page"><b>Profile</b><br>Name: Dana</div></div></div></div>
+      <dl><dt>You gain</dt><dd>Every section visible at once</dd><dt>You give up</dt><dd>Some width on phones</dd><dt>To undo</dt><dd>About a day; links to sections would change</dd></dl>
+    </section>
+    <section class="option">
+      <h2>2. A flow, for processes and architecture</h2>
+      <div class="pic"><div class="flow"><span class="box">Order</span>→<span class="box changed">Waiting list</span>→<span class="box">Email</span></div></div>
+      <dl><dt>You gain</dt><dd>…</dd><dt>You give up</dt><dd>…</dd><dt>To undo</dt><dd>…</dd></dl>
+    </section>
+    <section class="option">
+      <h2>3. Time lanes, for timing and order</h2>
+      <div class="pic"><div class="lanes"><div class="lane">Charge card, 1.2 s<div class="track"><i style="--s:0;--w:30"></i></div></div><div class="lane">Customer waits for email, 2.8 s<div class="track"><i class="wait" style="--s:30;--w:70"></i></div></div></div></div>
+      <dl><dt>You gain</dt><dd>…</dd><dt>You give up</dt><dd>…</dd><dt>To undo</dt><dd>…</dd></dl>
+    </section>
+  </div>
+  <div class="rec"><h2>Recommendation: 1, side menu</h2><p>It is the only option that shows every section at once. The downside is phone width. Tabs would win if you plan to stay under five sections.</p></div>
+  <p class="ask">Answer in your terminal: 1, 2 or 3.</p>
+</main>
+</html>

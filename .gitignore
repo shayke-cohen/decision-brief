@@ -1,0 +1,4 @@
+.DS_Store
+# Written by Claude Code when it loads the mod
+one-press/.claude-plugin/types/
+one-press/tsconfig.json

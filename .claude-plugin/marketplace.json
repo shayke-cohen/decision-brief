@@ -1,0 +1,8 @@
+{
+  "name": "local-mods",
+  "owner": { "name": "Shay Cohen" },
+  "metadata": { "description": "The decision-brief skill and the one-press mod that belongs to it." },
+  "plugins": [
+    { "name": "one-press", "source": "./one-press", "description": "Turns the choices at the end of a message into buttons, and keeps the progress line in view." }
+  ]
+}
