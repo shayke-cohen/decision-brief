@@ -92,6 +92,11 @@ const engine = (on: any, seen: { sent: any[]; filled: any[]; refuse?: string }, 
   on('prompt.read', () => ({ value: { text: draft, cursor: draft.length } }))
   on('prompt.fill', (_: any, e: any) => (seen.filled.push(e), { isFilled: true }))
   on('prompt.submit', (_: any, e: any) => (seen.sent.push(e), seen.refuse ? { drop: seen.refuse } : { text: e.text }))
+  // Stands for Claude Code's own drawing beneath the mod: the message's text, or nothing above the prompt.
+  on('ui.render', ($: any, e: any) => {
+    const { Box, Text } = $.ui.resolve(e)
+    return e.component === 'AssistantMessage' ? <Text>{e.props.text}</Text> : <Box />
+  })
 }
 
 const done = (answer: string) => ({ answer, durationMs: 1, isAborted: false, turnId: 't1', reason: 'answer' }) as const
