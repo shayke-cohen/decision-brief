@@ -126,3 +126,7 @@ claude plugin uninstall one-press@local-mods
 ```
 
 Then delete the links `~/.agents/skills/decision-brief`, `~/.claude/skills/decision-brief` and `~/.claude/local-mods`, the three rules, and `~/decision-brief`.
+
+## License
+
+[MIT](LICENSE)
