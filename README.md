@@ -98,7 +98,7 @@ To see it work, ask for something small, or type `/decision-brief` and describe 
 
 - **A press sends exactly the words on the button.** A choice that looks like it sends, merges, releases, buys, refunds or deletes only fills your prompt box, and you press send.
 - **The mod sends nothing anywhere else.** It reads the conversation it runs in and the date of the skill file.
-- **Tested so far:** the skill in Claude Code and Codex, and the mod's buttons in the Claude Code terminal. The buttons have not been checked in the Claude desktop app, and the drawing buttons have not been checked in the Codex app.
+- **Tested so far:** the install on two computers, the skill in Claude Code and Codex, and the mod's buttons in the Claude Code terminal. The buttons have not been checked in the Claude desktop app, and the drawing buttons have not been checked in the Codex app.
 
 ## Update
 
