@@ -1,8 +1,10 @@
 #!/bin/bash
 # Backs up this repo: scan for keys, commit what changed, push. Does nothing when nothing changed.
-#   backup.sh            run it now
+#   backup.sh            run it now, and publish when the repo is public
 #   backup.sh install    run it every day at 22:00 (macOS; after sleep it runs on wake)
 #   backup.sh uninstall  stop that
+# The daily run pushes only to a private repo. In a public one it commits here, brings in changes
+# from other computers, and tells you what waits for you to publish.
 # When it can't back up, it changes nothing on GitHub, shows a notification and says why in the log.
 set -uo pipefail
 repo="$(cd "$(dirname "$0")" && pwd -P)"
@@ -12,10 +14,16 @@ log="$HOME/Library/Logs/decision-brief-backup.log"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin" GIT_TERMINAL_PROMPT=0
 
 say() { echo "$(date '+%Y-%m-%d %H:%M') $1"; }
+notify() { [ -n "${BACKUP_QUIET:-}" ] || osascript -e "display notification \"$1\" with title \"$2\"" >/dev/null 2>&1; }
 fail() {
   say "NOT BACKED UP: $1"
-  [ -n "${BACKUP_QUIET:-}" ] || osascript -e "display notification \"$1\" with title \"decision-brief was not backed up\"" >/dev/null 2>&1
+  notify "$1" "decision-brief was not backed up"
   exit 1
+}
+is_private() { # only when GitHub says a stranger can't see it; any other answer counts as public
+  local page
+  page="$(git config remote.origin.url | sed -E 's#^(ssh://)?git@github.com[:/]#https://github.com/#; s#\.git$##')"
+  [ "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$page")" = 404 ]
 }
 
 case "${1:-}" in
@@ -26,7 +34,7 @@ install)
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>$label</string>
-  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$repo/backup.sh</string></array>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$repo/backup.sh</string><string>daily</string></array>
   <key>StartCalendarInterval</key><dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>$log</string>
   <key>StandardErrorPath</key><string>$log</string>
@@ -64,5 +72,10 @@ if [ -n "$(git rev-list HEAD..origin/main)" ] && ! git rebase -q origin/main >/d
   fail "another computer changed the same lines; merge them by hand"
 fi
 if [ -z "$(git rev-list origin/main..HEAD)" ]; then say "nothing new"; exit 0; fi
+if [ "${1:-}" = daily ] && ! is_private; then
+  say "saved here, not published: $(git rev-list --count origin/main..HEAD) commit(s). To publish, run $repo/backup.sh"
+  notify "Your changes are saved on this computer. Run backup.sh to publish them." "decision-brief is public"
+  exit 0
+fi
 git push -q origin main || fail "GitHub refused the push"
 say "backed up $(git log -1 --format='%h %s')"
